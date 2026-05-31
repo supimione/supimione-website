@@ -14,15 +14,21 @@ const getPhone = () => PHONE_PARTS.join(" ");
 export default function Contact() {
   const { ref, visible } = useInView();
 
-  const handleEmailClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    window.location.href = `mailto:${getEmail()}`;
-  }, []);
+  const handleEmailClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      window.location.href = `mailto:${getEmail()}`;
+    },
+    [],
+  );
 
-  const handlePhoneClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    window.location.href = `tel:${PHONE_PARTS[0]}${PHONE_PARTS[1]}`;
-  }, []);
+  const handlePhoneClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      window.location.href = `tel:${PHONE_PARTS[0]}${PHONE_PARTS[1]}`;
+    },
+    [],
+  );
 
   return (
     <section
@@ -84,7 +90,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="w-12 h-12 rounded-full glass flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-500/30 hover:shadow-glow-sm hover:scale-110 hover:-translate-y-0.5 transition-all duration-300"
+              className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-500/30 hover:shadow-glow-sm hover:scale-110 hover:-translate-y-0.5 transition-all duration-300"
             >
               <s.icon size={20} />
             </a>

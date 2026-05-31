@@ -5,7 +5,6 @@ export default function Footer() {
     { label: "Experience", href: "#experience" },
     { label: "Tech Stack", href: "#tech" },
     { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
   ];
 
   return (

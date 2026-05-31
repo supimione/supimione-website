@@ -6,25 +6,49 @@ const projects = [
     title: "Dreamlytix",
     description:
       "India's ed-tech development agency building custom websites, admin panels, and mobile apps for schools, gyms, and growing businesses — 150+ institutions digitized.",
-    tech: ["Next.js", "React", "Tailwind CSS", "Node.js"],
+    tech: [
+      "Next.js",
+      "Typescript",
+      "Tailwind CSS",
+      "framer-motion",
+      "Node.js",
+      "Nodemailer",
+    ],
     link: "https://www.dreamlytix.com/",
     gradient: "from-indigo-500/20 to-blue-500/10",
+    stage: "Live",
   },
   {
     title: "Novacoat",
     description:
       "Professional painting contractor based in West Bengal, offering expert residential and commercial painting services with quality finishes and reliable workmanship.",
-    tech: ["Next.js", "Tailwind CSS", "NodeJS", "MongoDB"],
+    tech: [
+      "Next.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "NodeJS",
+      "Nodemailer",
+      "MongoDB",
+    ],
     link: "https://www.novacoat.co.in/",
     gradient: "from-yellow-500/20 to-orange-500/10",
+    stage: "Live",
   },
   {
-    title: "Khabarwala",
+    title: "The Bengal Eye",
     description:
       "India's ground-rooted Bengali news portal covering politics, technology, entertainment, and local stories — from every village to Delhi, in English and বাংলা.",
-    tech: ["Next.js", "Tailwind CSS", "NodeJS", "MongoDB", "Redux", "Vercel"],
-    link: "https://khabarwala-news-portal.vercel.app/",
+    tech: [
+      "Next.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "NodeJS",
+      "MongoDB",
+      "Redux",
+    ],
+    link: "https://the-bengal-eye-news.vercel.app/",
     gradient: "from-orange-500/20 to-red-500/10",
+    stage: "Development",
   },
 ];
 
@@ -39,10 +63,11 @@ export default function Projects() {
           {">"} Projects
         </h2>
         <p
-          className="text-gray-500 text-sm sm:text-base text-center mb-8 sm:mb-12 max-w-lg mx-auto fade-up"
+          className="text-gray-500 text-sm sm:text-base text-center mb-8 sm:mb-12 max-w-4xl mx-auto fade-up"
           style={{ transitionDelay: "0.1s" }}
         >
-          A selection of things I&apos;ve built
+          Led feature development and production releases, ensuring high-quality
+          user experiences and reliable performance
         </p>
 
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
@@ -60,23 +85,51 @@ export default function Projects() {
               />
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-white font-bold text-lg sm:text-xl group-hover:text-gradient transition-all duration-300">
-                    {project.title}
-                  </h3>
+                <div className="flex items-start justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-white font-bold text-lg sm:text-xl group-hover:text-gradient transition-all duration-300">
+                      {project.title}
+                    </h3>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-semibold tracking-wider border ${
+                        project.stage === "Live"
+                          ? "bg-green-500/10 text-green-400 border-green-500/30"
+                          : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                      }`}
+                      aria-label={`Status: ${project.stage}`}
+                    >
+                      <span className="relative flex w-1.5 h-1.5">
+                        <span
+                          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                            project.stage === "Live"
+                              ? "bg-green-400"
+                              : "bg-amber-400"
+                          }`}
+                        />
+                        <span
+                          className={`relative inline-flex rounded-full w-1.5 h-1.5 ${
+                            project.stage === "Live"
+                              ? "bg-green-400"
+                              : "bg-amber-400"
+                          }`}
+                        />
+                      </span>
+                      {project.stage}
+                    </span>
+                  </div>
                   <FiArrowUpRight
-                    className="text-gray-600 group-hover:text-blue-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"
+                    className="text-gray-600 group-hover:text-blue-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0"
                     size={20}
                   />
                 </div>
                 <p className="text-gray-400 text-sm mb-5 leading-relaxed">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/5"
+                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/5"
                     >
                       {t}
                     </span>
