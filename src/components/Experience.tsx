@@ -1,12 +1,47 @@
 import InViewSection from "./InViewSection";
 
+const MONTHS: Record<string, number> = {
+  Jan: 0,
+  Feb: 1,
+  Mar: 2,
+  Apr: 3,
+  May: 4,
+  Jun: 5,
+  Jul: 6,
+  Aug: 7,
+  Sep: 8,
+  Oct: 9,
+  Nov: 10,
+  Dec: 11,
+};
+
+function computeDuration(period: string): string {
+  const match = period.match(/^(\w{3})\s+(\d{4})\s*–\s*Present$/);
+  if (!match) return "";
+  const [, startMonth, startYearStr] = match;
+  const startMonthIdx = MONTHS[startMonth];
+  if (startMonthIdx === undefined) return "";
+
+  const now = new Date();
+  let years = now.getFullYear() - parseInt(startYearStr, 10);
+  let months = now.getMonth() - startMonthIdx;
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const yPart = years > 0 ? `${years} yr${years > 1 ? "s" : ""}` : "";
+  const mPart = months > 0 ? `${months} mo${months > 1 ? "s" : ""}` : "";
+  return [yPart, mPart].filter(Boolean).join(" ") || "0 mos";
+}
+
 const experiences = [
   {
     role: "Software Engineer",
     company: "Sedin Technologies",
     type: "Full-time",
     period: "Jul 2022 – Present",
-    duration: "3 yrs 9 mos",
+    duration: computeDuration("Jul 2022 – Present"),
     location: "Chennai, India · Remote",
     points: [
       "Directed the end-to-end development lifecycle of web applications, consistently delivering high-quality results that exceed client expectations.",
@@ -15,12 +50,17 @@ const experiences = [
       "Led the development of a Finance web application from scratch using React, Redux, and Kendo components, successfully deploying it for Production.",
     ],
     skills: [
-      "styled-components",
-      "JavaScript",
       "React",
       "Redux",
       "Kendo UI",
+      "JavaScript",
       "TypeScript",
+      "styled-components",
+      "ChatGPT",
+      "Cursor",
+      "Claude",
+      "Postman",
+      "AI Chatbot Development",
     ],
     highlight: true,
   },
@@ -35,7 +75,15 @@ const experiences = [
       "Utilized React JS components, forms, events, keys, routing, and animations to build dynamic user interfaces.",
       "Collaborated closely with the Back-end team to display data using custom library components and Redux for state management.",
     ],
-    skills: ["JavaScript", "Redux.js", "React", "CSS"],
+    skills: [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "Redux.js",
+      "Tailwind CSS",
+      "Material UI",
+      "Node JS",
+    ],
   },
   {
     role: "Frontend Developer",
@@ -48,7 +96,7 @@ const experiences = [
       "Developed full-stack websites from Front End to Back End using HTML, CSS, Bootstrap, JavaScript, and PHP.",
       "Resolved bugs in existing websites and implemented enhancements to improve functionality and speed.",
     ],
-    skills: ["PHP", "JavaScript", "HTML", "CSS", "Bootstrap"],
+    skills: ["HTML", "CSS", "Bootstrap", "PHP", "JavaScript"],
   },
   {
     role: "Web Developer → Junior Web Developer",
@@ -60,7 +108,7 @@ const experiences = [
     points: [
       "Designed and optimized client websites using WordPress, enhancing performance and user experience.",
     ],
-    skills: ["WordPress", "HTML", "CSS", "JavaScript"],
+    skills: ["HTML", "CSS", "JavaScript", "WordPress"],
   },
 ];
 
