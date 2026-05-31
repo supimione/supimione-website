@@ -3,6 +3,7 @@ export default function Footer() {
     { label: "Home", href: "#hero" },
     { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
+    { label: "Tech Stack", href: "#tech" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ];
@@ -13,18 +14,20 @@ export default function Footer() {
         <span className="text-xs text-gray-600">
           &copy; 2026 Supratim Das. All Rights Reserved.
         </span>
-        <nav aria-label="Footer navigation"><ul className="flex gap-4 sm:gap-6">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className="text-xs text-gray-600 hover:text-blue-400 transition-colors duration-300"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul></nav>
+        <nav aria-label="Footer navigation">
+          <ul className="flex gap-4 sm:gap-6">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  className="text-xs text-gray-600 hover:text-blue-400 transition-colors duration-300"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );
