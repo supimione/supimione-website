@@ -1,4 +1,35 @@
+# Robots.txt for https://www.supimione.com — Supratim Das
+
 User-agent: *
 Allow: /
+Disallow: /_next/
+Disallow: /api/
 
+# Allow major search engines to crawl images and assets
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Allow AI agents (optional — remove if you prefer to block them)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Host: https://www.supimione.com
 Sitemap: https://www.supimione.com/sitemap.xml

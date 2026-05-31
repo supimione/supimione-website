@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import profileImg from "@/images/profile.jpeg";
+import profileImg from "@/images/supratim-das.jpg";
 import TypingAnimation from "./TypingAnimation";
 import { FiChevronDown, FiDownload } from "react-icons/fi";
 
@@ -10,23 +10,42 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      aria-label="Introduction — Supratim Das, Full-Stack Software Engineer and Founder of Dreamlytix"
+      itemScope
+      itemType="https://schema.org/Person"
       className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 z-10"
     >
+      <meta itemProp="name" content="Supratim Das" />
+      <meta itemProp="jobTitle" content="Full-Stack Software Engineer" />
+      <meta itemProp="url" content="https://www.supimione.com" />
+      <link itemProp="sameAs" href="https://www.linkedin.com/in/supimione/" />
+      <link itemProp="sameAs" href="https://github.com/supimione" />
+      <link itemProp="sameAs" href="https://x.com/hustle_with_supratim" />
+      <link
+        itemProp="sameAs"
+        href="https://www.youtube.com/@hustle_with_supratim"
+      />
+      <link
+        itemProp="sameAs"
+        href="https://www.instagram.com/hustle_with_supratim/"
+      />
+
       <div className="max-w-5xl">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8 flex justify-center"
+          className="mb-4 flex justify-center"
         >
           <div className="relative w-32 h-32 md:w-36 md:h-36 lg:w-40 lg:h-40 rounded-full overflow-hidden ring-4 ring-blue-500/40 shadow-lg shadow-blue-500/20">
             <Image
               src={profileImg}
-              alt="Supratim Das - Full-Stack Software Engineer"
+              alt="Supratim Das — Full-Stack Software Engineer and Founder of Dreamlytix Technologies"
               fill
               className="object-cover"
               priority
               placeholder="blur"
+              itemProp="image"
             />
           </div>
         </motion.div>
@@ -45,7 +64,8 @@ export default function Hero() {
           transition={{ delay: 2, duration: 0.8, ease: "easeOut" }}
           className="text-3xl sm:text-4xl md:text-4xl font-extrabold mb-6 leading-tight"
         >
-          <span className="text-gradient">Full-Stack Engineer</span>
+          <span className="sr-only">Supratim Das — </span>
+          <span className="text-gradient">A Full-Stack Engineer</span>
           <br />
           <span className="text-white">&amp; Founder</span>
         </motion.h1>
@@ -55,11 +75,21 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.3, duration: 0.6 }}
           className="text-base text-gray-400 mb-8 sm:mb-10 md:mb-8 max-w-4xl mx-auto leading-relaxed"
+          itemProp="description"
         >
           7+ years transforming ideas into scalable digital products,
           specializing in pixel-perfect UI and high-performance backend
           development. Currently driving digital transformation for businesses
-          through <span className="text-blue-400">Dreamlytix</span>.
+          through
+          <a
+            href="https://dreamlytix.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-400 hover:text-blue-300 underline decoration-blue-400/30 underline-offset-4"
+          >
+            {" "}
+            Dreamlytix
+          </a>
         </motion.p>
 
         <motion.div
