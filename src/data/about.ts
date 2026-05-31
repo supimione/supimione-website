@@ -1,7 +1,7 @@
 export const highlights = [
   { value: 7, suffix: "+", label: "Years Experience" },
-  { value: 10, suffix: "+", label: "Projects Shipped" },
-  { value: 12, suffix: "+", label: "Technologies" },
+  { value: 12, suffix: "+", label: "Projects Shipped" },
+  { value: 15, suffix: "+", label: "Technologies" },
 ];
 
 export const aboutCards = [

@@ -16,6 +16,7 @@ import {
   SiFigma,
   SiPostman,
   SiWebpack,
+  SiWarp,
 } from "react-icons/si";
 import { FaMobileAlt, FaRobot, FaServer } from "react-icons/fa";
 import type { IconType } from "react-icons";
@@ -35,7 +36,7 @@ export interface Category {
 
 export const categories: Category[] = [
   {
-    name: "Frontend",
+    name: "Fullstack",
     icon: "🎨",
     gradient: "from-blue-500 to-cyan-400",
     items: [
@@ -68,6 +69,7 @@ export const categories: Category[] = [
       { name: "Codex", icon: FaRobot, color: "#10A37F" },
       { name: "Cypress", icon: SiCypress, color: "#69D3A7" },
       { name: "Jest", icon: SiJest, color: "#C21325" },
+      { name: "Warp", icon: SiWarp, color: "#C21325" },
     ],
   },
 ];

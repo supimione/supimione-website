@@ -2,10 +2,12 @@ import { FiExternalLink } from "react-icons/fi";
 import InViewSection from "./InViewSection";
 
 const features = [
-  "Secure & modern websites",
+  "School Management & Custom SaaS Development",
+  "Secure & Modern Enterprise level websites",
   "Scalable admin panels & dashboards",
   "User-friendly mobile applications",
   "Performance-driven architecture",
+  "AI Automation & Assistants",
 ];
 
 export default function DreamlytixSpotlight() {
@@ -26,10 +28,10 @@ export default function DreamlytixSpotlight() {
               className="inline-block text-blue-400 text-xs uppercase tracking-widest mb-4 fade-left"
               style={{ transitionDelay: "0.2s" }}
             >
-              Currently Building
+              Currently Focusing On
             </span>
             <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-extrabold text-gradient mb-3">
-              Dreamlytix
+              Dreamlytix Technologies
             </h3>
             <p className="text-white/80 text-base sm:text-lg font-medium mb-4">
               Turning Ideas Into Digital Reality
@@ -42,7 +44,7 @@ export default function DreamlytixSpotlight() {
               infrastructure, and performance-driven design.
             </p>
 
-            <ul className="grid sm:grid-cols-2 gap-3 mb-8 max-w-2xl">
+            <ul className="grid sm:grid-cols-2 gap-3 mb-8 max-w-4xl">
               {features.map((f) => (
                 <li
                   key={f}

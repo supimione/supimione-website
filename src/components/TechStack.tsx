@@ -6,7 +6,7 @@ import { useInView } from "@/hooks/useInView";
 import { categories } from "@/data/techstack";
 
 export default function TechStack() {
-  const [activeCategory, setActiveCategory] = useState<string>("Frontend");
+  const [activeCategory, setActiveCategory] = useState<string>("Fullstack");
   const { ref, visible } = useInView();
 
   const activeCat = categories.find((c) => c.name === activeCategory)!;
