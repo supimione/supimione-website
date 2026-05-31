@@ -15,12 +15,12 @@ export default function Footer() {
           &copy; 2026 Supratim Das. All Rights Reserved.
         </span>
         <nav aria-label="Footer navigation">
-          <ul className="flex gap-4 sm:gap-6">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:gap-x-6">
             {links.map((l) => (
               <li key={l.label}>
                 <a
                   href={l.href}
-                  className="text-xs text-gray-600 hover:text-blue-400 transition-colors duration-300"
+                  className="whitespace-nowrap text-xs text-gray-600 hover:text-blue-400 transition-colors duration-300"
                 >
                   {l.label}
                 </a>
