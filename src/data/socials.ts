@@ -3,7 +3,6 @@ import {
   FaInstagram,
   FaGithub,
   FaYoutube,
-  FaXTwitter,
 } from "react-icons/fa6";
 
 export const socials = [
@@ -16,11 +15,6 @@ export const socials = [
     icon: FaGithub,
     href: "https://github.com/supimione",
     label: "Supratim Das on GitHub",
-  },
-  {
-    icon: FaXTwitter,
-    href: "https://x.com/hustle_with_supratim",
-    label: "Supratim Das on X (Twitter)",
   },
   {
     icon: FaYoutube,

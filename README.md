@@ -73,7 +73,7 @@ The production build outputs static files to the `out/` directory, ready for dep
 
 - **Server/Client Component Split** — Below-fold sections use server components where possible, reducing client JS bundle
 - **Dynamic Imports** — Code-split sections with loading placeholders to optimize initial load
-- **SEO Optimized** — Full metadata, Open Graph, Twitter cards, JSON-LD structured data, robots.txt, sitemap.xml
+- **SEO Optimized** — Full metadata, Open Graph, JSON-LD structured data, robots.txt, sitemap.xml
 - **Accessible** — Semantic HTML, ARIA labels, keyboard navigation, `prefers-reduced-motion` support
 - **Performance** — Priority image loading, font subsetting, touch-aware effects, visibility-based animation pausing
 - **Glass Morphism Design** — Blue-purple theme with particle background, cursor glow, and scroll-triggered animations

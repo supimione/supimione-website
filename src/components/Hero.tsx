@@ -20,7 +20,6 @@ export default function Hero() {
       <meta itemProp="url" content="https://www.supimione.com" />
       <link itemProp="sameAs" href="https://www.linkedin.com/in/supimione/" />
       <link itemProp="sameAs" href="https://github.com/supimione" />
-      <link itemProp="sameAs" href="https://x.com/hustle_with_supratim" />
       <link
         itemProp="sameAs"
         href="https://www.youtube.com/@hustle_with_supratim"

@@ -115,15 +115,6 @@ export const metadata: Metadata = {
     username: "supimione",
     gender: "male",
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "@hustle_with_supratim",
-    creator: "@hustle_with_supratim",
-    title: "Supratim Das — Full-Stack Engineer & Founder of Dreamlytix",
-    description:
-      "7+ years building React, Next.js, Node.js & React Native products. Founder of Dreamlytix Technologies. Open to consulting & collaborations.",
-    images: [OG_IMAGE],
-  },
   robots: {
     index: true,
     follow: true,
@@ -208,7 +199,6 @@ const personSchema = {
   sameAs: [
     "https://www.linkedin.com/in/supimione/",
     "https://github.com/supimione",
-    "https://x.com/hustle_with_supratim",
     "https://www.instagram.com/hustle_with_supratim/",
     "https://www.youtube.com/@hustle_with_supratim",
     "https://dreamlytix.com",
@@ -239,7 +229,6 @@ const organizationSchema = {
   sameAs: [
     "https://www.linkedin.com/company/dreamlytix-technologies",
     "https://github.com/dreamlytix-technologies",
-    "https://x.com/hustle_with_supratim",
     "https://www.youtube.com/@hustle_with_supratim",
     "https://www.instagram.com/hustle_with_supratim/",
   ],
@@ -358,7 +347,6 @@ export default function RootLayout({
       <head>
         <link rel="me" href="https://www.linkedin.com/in/supimione/" />
         <link rel="me" href="https://github.com/supimione" />
-        <link rel="me" href="https://x.com/hustle_with_supratim" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(graphSchema) }}
