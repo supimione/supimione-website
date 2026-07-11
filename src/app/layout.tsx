@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 const sans = Space_Grotesk({
   subsets: ["latin"],
@@ -135,8 +139,12 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   verification: {
-    // Once you verify ownership in Search Console / Bing Webmaster, paste tokens here:
-    // google: "your-google-site-verification-token",
+    // Verify ownership at https://search.google.com/search-console, copy the
+    // "HTML tag" token, and set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in your
+    // build env (or paste the string directly below). This unlocks submitting
+    // the sitemap and "Request indexing" — the fastest path to ranking #1 for
+    // your own name.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     // other: { "msvalidate.01": "your-bing-token" },
   },
 };
@@ -152,8 +160,19 @@ const personSchema = {
   gender: "Male",
   nationality: "Indian",
   url: SITE_URL,
+  mainEntityOfPage: `${SITE_URL}/#profile-page`,
   image: OG_IMAGE,
   jobTitle: "Full-Stack Software Engineer",
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Full-Stack Software Engineer",
+    occupationLocation: {
+      "@type": "Country",
+      name: "India",
+    },
+    skills:
+      "React, Next.js, Node.js, NestJS, React Native, TypeScript, MongoDB",
+  },
   description:
     "Supratim Das is a Full-Stack Software Engineer and Founder of Dreamlytix Technologies, with 7+ years of experience building scalable React, Next.js, Node.js, NestJS and React Native products.",
   email: "mailto:supimione@gmail.com",
@@ -279,12 +298,42 @@ const breadcrumbSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/#about` },
-    { "@type": "ListItem", position: 3, name: "Experience", item: `${SITE_URL}/#experience` },
-    { "@type": "ListItem", position: 4, name: "Tech Stack", item: `${SITE_URL}/#tech` },
-    { "@type": "ListItem", position: 5, name: "Projects", item: `${SITE_URL}/#projects` },
-    { "@type": "ListItem", position: 6, name: "Dreamlytix", item: `${SITE_URL}/#dreamlytix` },
-    { "@type": "ListItem", position: 7, name: "Contact", item: `${SITE_URL}/#contact` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "About",
+      item: `${SITE_URL}/#about`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Experience",
+      item: `${SITE_URL}/#experience`,
+    },
+    {
+      "@type": "ListItem",
+      position: 4,
+      name: "Tech Stack",
+      item: `${SITE_URL}/#tech`,
+    },
+    {
+      "@type": "ListItem",
+      position: 5,
+      name: "Projects",
+      item: `${SITE_URL}/#projects`,
+    },
+    {
+      "@type": "ListItem",
+      position: 6,
+      name: "Dreamlytix",
+      item: `${SITE_URL}/#dreamlytix`,
+    },
+    {
+      "@type": "ListItem",
+      position: 7,
+      name: "Contact",
+      item: `${SITE_URL}/#contact`,
+    },
   ],
 };
 
@@ -358,6 +407,27 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
+
+        {/* Vercel Analytics */}
+        <Analytics />
+
+        {/* Google Analytics (gtag.js) */}
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${GA_MEASUREMENT_ID}');
+              `}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

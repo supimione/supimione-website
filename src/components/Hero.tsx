@@ -79,14 +79,13 @@ export default function Hero() {
           7+ years transforming ideas into scalable digital products,
           specializing in pixel-perfect UI and high-performance backend
           development. Currently driving digital transformation for businesses
-          through
+          through{" "}
           <a
             href="https://dreamlytix.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-400 hover:text-blue-300 underline decoration-blue-400/30 underline-offset-4"
           >
-            {" "}
             Dreamlytix
           </a>
         </motion.p>

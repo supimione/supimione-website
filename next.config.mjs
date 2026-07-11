@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
-  images: {
-    unoptimized: true,
-  },
+  // Deployed on Vercel — native Next.js output (no static export needed).
+  // Vercel handles image optimization, so `images.unoptimized` is removed too.
   compress: true,
   reactStrictMode: true,
   poweredByHeader: false,

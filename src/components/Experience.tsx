@@ -16,22 +16,24 @@ const MONTHS: Record<string, number> = {
 };
 
 function computeDuration(period: string): string {
-  const match = period.match(/^(\w{3})\s+(\d{4})\s*–\s*Present$/);
+  const match = /^(\w{3})\s+(\d{4})\s*–\s*Present$/.exec(period);
   if (!match) return "";
   const [, startMonth, startYearStr] = match;
   const startMonthIdx = MONTHS[startMonth];
   if (startMonthIdx === undefined) return "";
 
   const now = new Date();
-  let years = now.getFullYear() - parseInt(startYearStr, 10);
+  let years = now.getFullYear() - Number.parseInt(startYearStr, 10);
   let months = now.getMonth() - startMonthIdx;
   if (months < 0) {
     years -= 1;
     months += 12;
   }
 
-  const yPart = years > 0 ? `${years} yr${years > 1 ? "s" : ""}` : "";
-  const mPart = months > 0 ? `${months} mo${months > 1 ? "s" : ""}` : "";
+  const yearSuffix = years > 1 ? "s" : "";
+  const monthSuffix = months > 1 ? "s" : "";
+  const yPart = years > 0 ? `${years} yr${yearSuffix}` : "";
+  const mPart = months > 0 ? `${months} mo${monthSuffix}` : "";
   return [yPart, mPart].filter(Boolean).join(" ") || "0 mos";
 }
 
@@ -169,9 +171,9 @@ export default function Experience() {
                   <p className="text-gray-600 text-xs mb-3">{exp.location}</p>
 
                   <ul className="space-y-2 mb-4">
-                    {exp.points.map((point, j) => (
+                    {exp.points.map((point) => (
                       <li
-                        key={j}
+                        key={point}
                         className="text-gray-400 text-sm leading-relaxed flex gap-2"
                       >
                         <span className="text-blue-500/60 shrink-0">▹</span>

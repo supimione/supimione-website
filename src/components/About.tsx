@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 import { highlights, aboutCards } from "@/data/about";
 
-function CountUp({ target, suffix = "", started }: { target: number; suffix?: string; started: boolean }) {
+function CountUp({ target, suffix = "", started }: Readonly<{ target: number; suffix?: string; started: boolean }>) {
   const [count, setCount] = useState(0);
   const hasRun = useRef(false);
 

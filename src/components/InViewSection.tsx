@@ -6,11 +6,11 @@ export default function InViewSection({
   id,
   className = "",
   children,
-}: {
+}: Readonly<{
   id: string;
   className?: string;
   children: React.ReactNode;
-}) {
+}>) {
   const { ref, visible } = useInView();
 
   return (
