@@ -13,7 +13,7 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ className }: { className?: string }) {
+export default function Navbar({ className }: Readonly<{ className?: string }>) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

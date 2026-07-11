@@ -104,8 +104,11 @@
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-@utility glass-hover {
-  &:hover {
+/* Explicit-selector rules (no `&` nesting) kept in the utilities layer so
+   they match the original @utility specificity/cascade behaviour while
+   satisfying the CSS "nesting selectors need a scoping root" rule. */
+@layer utilities {
+  .glass-hover:hover {
     background: rgba(255, 255, 255, 0.06);
     border-color: rgba(59, 130, 246, 0.3);
     box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
@@ -120,10 +123,12 @@
   background-size: 30px 30px;
 }
 
-@utility gradient-border {
-  position: relative;
-  border-radius: 1rem;
-  &::before {
+@layer utilities {
+  .gradient-border {
+    position: relative;
+    border-radius: 1rem;
+  }
+  .gradient-border::before {
     content: '';
     position: absolute;
     inset: -1px;
@@ -141,55 +146,59 @@
   }
 }
 
-@utility fade-up {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  &.visible,
-  [data-visible] & {
+@layer utilities {
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible,
+  [data-visible] .fade-up {
     opacity: 1;
     transform: translateY(0);
   }
-}
 
-@utility fade-up-lg {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  &.visible,
-  [data-visible] & {
+  .fade-up-lg {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up-lg.visible,
+  [data-visible] .fade-up-lg {
     opacity: 1;
     transform: translateY(0);
   }
-}
 
-@utility fade-left {
-  opacity: 0;
-  transform: translateX(-30px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  &.visible,
-  [data-visible] & {
+  .fade-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-left.visible,
+  [data-visible] .fade-left {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .fade-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-right.visible,
+  [data-visible] .fade-right {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-@utility fade-right {
-  opacity: 0;
-  transform: translateX(30px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  &.visible,
-  [data-visible] & {
-    opacity: 1;
-    transform: translateX(0);
+@layer utilities {
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
   }
-}
-
-@utility btn-glow {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  &::before {
+  .btn-glow::before {
     content: '';
     position: absolute;
     inset: -2px;
@@ -200,7 +209,7 @@
     z-index: -1;
     filter: blur(12px);
   }
-  &:hover::before {
+  .btn-glow:hover::before {
     opacity: 1;
   }
 }

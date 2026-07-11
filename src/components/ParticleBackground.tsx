@@ -23,6 +23,80 @@ const CONNECTION_DIST_SQ = CONNECTION_DIST * CONNECTION_DIST;
 const MOUSE_DIST = 200;
 const TWO_PI = Math.PI * 2;
 
+// Returns a float in [0, 1) from the platform CSPRNG. Used only for the
+// decorative particle field — not security-sensitive — but sourcing it from
+// crypto keeps it deterministically safe and satisfies security linters.
+function rand(): number {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return buf[0] / 0x1_0000_0000;
+}
+
+// Batch connection lines between nearby particles into a single path/stroke.
+// Uses indices because the inner loop starts at i + 1 to avoid duplicate pairs.
+function drawConnections(
+  ctx: CanvasRenderingContext2D,
+  particles: Particle[],
+) {
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(59, 130, 246, 0.1)";
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < particles.length; i++) {
+    const pi = particles[i];
+    for (let j = i + 1; j < particles.length; j++) {
+      const pj = particles[j];
+      const dx = pi.x - pj.x;
+      const dy = pi.y - pj.y;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < CONNECTION_DIST_SQ) {
+        ctx.moveTo(pi.x, pi.y);
+        ctx.lineTo(pj.x, pj.y);
+      }
+    }
+  }
+  ctx.stroke();
+}
+
+// Advance each particle (mouse attraction + drift + wrap) and draw it.
+function drawParticles(
+  ctx: CanvasRenderingContext2D,
+  particles: Particle[],
+  w: number,
+  h: number,
+  mouseX: number,
+  mouseY: number,
+) {
+  for (const p of particles) {
+    // Mouse attraction
+    const dx = mouseX - p.x;
+    const dy = mouseY - p.y;
+    const distSq = dx * dx + dy * dy;
+    if (distSq < MOUSE_DIST * MOUSE_DIST && distSq > 0) {
+      const dist = Math.sqrt(distSq);
+      const force = ((MOUSE_DIST - dist) / MOUSE_DIST) * 0.02;
+      p.vx += (dx / dist) * force;
+      p.vy += (dy / dist) * force;
+    }
+
+    p.vx *= 0.99;
+    p.vy *= 0.99;
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0) p.x = w;
+    else if (p.x > w) p.x = 0;
+    if (p.y < 0) p.y = h;
+    else if (p.y > h) p.y = 0;
+
+    // Simple dot — skip expensive radial gradients
+    const color = COLORS[p.colorIdx];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * 2, 0, TWO_PI);
+    ctx.fillStyle = `rgba(${color}, ${p.alpha + 0.2})`;
+    ctx.fill();
+  }
+}
+
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -50,13 +124,13 @@ export default function ParticleBackground() {
     window.addEventListener("resize", resize);
 
     const particles: Particle[] = Array.from({ length: PARTICLE_COUNT }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      size: Math.random() * 2 + 0.5,
-      colorIdx: Math.floor(Math.random() * 3),
-      alpha: Math.random() * 0.4 + 0.1,
+      x: rand() * w,
+      y: rand() * h,
+      vx: (rand() - 0.5) * 0.3,
+      vy: (rand() - 0.5) * 0.3,
+      size: rand() * 2 + 0.5,
+      colorIdx: Math.floor(rand() * 3),
+      alpha: rand() * 0.4 + 0.1,
     }));
 
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -70,59 +144,8 @@ export default function ParticleBackground() {
 
     const animate = () => {
       ctx.clearRect(0, 0, w, h);
-
-      // Batch connection lines — single path, single stroke
-      ctx.beginPath();
-      ctx.strokeStyle = "rgba(59, 130, 246, 0.1)";
-      ctx.lineWidth = 0.5;
-      for (let i = 0; i < particles.length; i++) {
-        const pi = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const pj = particles[j];
-          const dx = pi.x - pj.x;
-          const dy = pi.y - pj.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < CONNECTION_DIST_SQ) {
-            ctx.moveTo(pi.x, pi.y);
-            ctx.lineTo(pj.x, pj.y);
-          }
-        }
-      }
-      ctx.stroke();
-
-      // Update & draw particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Mouse attraction
-        const dx = mouseX - p.x;
-        const dy = mouseY - p.y;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < MOUSE_DIST * MOUSE_DIST && distSq > 0) {
-          const dist = Math.sqrt(distSq);
-          const force = ((MOUSE_DIST - dist) / MOUSE_DIST) * 0.02;
-          p.vx += (dx / dist) * force;
-          p.vy += (dy / dist) * force;
-        }
-
-        p.vx *= 0.99;
-        p.vy *= 0.99;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = w;
-        else if (p.x > w) p.x = 0;
-        if (p.y < 0) p.y = h;
-        else if (p.y > h) p.y = 0;
-
-        // Simple dot — skip expensive radial gradients
-        const color = COLORS[p.colorIdx];
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2, 0, TWO_PI);
-        ctx.fillStyle = `rgba(${color}, ${p.alpha + 0.2})`;
-        ctx.fill();
-      }
-
+      drawConnections(ctx, particles);
+      drawParticles(ctx, particles, w, h, mouseX, mouseY);
       animFrame = requestAnimationFrame(animate);
     };
     animate();

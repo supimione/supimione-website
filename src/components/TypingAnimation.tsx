@@ -14,7 +14,7 @@ export default function TypingAnimation({
   speed = 80,
   className = "",
   onComplete,
-}: TypingAnimationProps) {
+}: Readonly<TypingAnimationProps>) {
   const [displayed, setDisplayed] = useState("");
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
