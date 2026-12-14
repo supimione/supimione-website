@@ -10,12 +10,12 @@ Personal portfolio website of **Supratim Das** — Full-Stack Software Engineer 
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | [Next.js 16](https://nextjs.org/) (Static Export) |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router) |
 | UI | [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com/) |
 | Animations | [Framer Motion](https://motion.dev/) + CSS transitions |
 | Icons | [React Icons](https://react-icons.github.io/react-icons/) |
-| Deployment | GitHub Pages |
+| Deployment | [Railway](https://railway.com/) (`next start`, auto-deploys from `main`) |
 
 ## Project Structure
 
@@ -78,10 +78,23 @@ The production build outputs static files to the `out/` directory, ready for dep
 - **Performance** — Priority image loading, font subsetting, touch-aware effects, visibility-based animation pausing
 - **Glass Morphism Design** — Blue-purple theme with particle background, cursor glow, and scroll-triggered animations
 
+## Environment variables
+
+Both are optional — the site builds and runs without them. No `.env` file is committed;
+create `.env.local` yourself and set the same names in Railway for the deployed site.
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID (`G-…`). Analytics is skipped when unset. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token. |
+
+Adding a script, font or API host means allowing it in the Content-Security-Policy in
+`next.config.mjs`, or the browser will block it.
+
 ## License
 
 All rights reserved. This is a personal portfolio — code is viewable but not licensed for reuse.
 
 ---
 
-Built with Next.js & deployed on GitHub Pages.
+Built with Next.js & deployed on Railway.

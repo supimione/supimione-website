@@ -1,5 +1,5 @@
 {
-  "name": "supimione.github.io",
+  "name": "supimione-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "motion": "^12.38.0",
     "next": "^16.4.6",

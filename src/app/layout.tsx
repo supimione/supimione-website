@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
@@ -407,9 +406,6 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
-
-        {/* Vercel Analytics */}
-        <Analytics />
 
         {/* Google Analytics (gtag.js) */}
         {GA_MEASUREMENT_ID && (
